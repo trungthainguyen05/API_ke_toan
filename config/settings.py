@@ -26,6 +26,8 @@ INSTALLED_APPS = [
 
     # Local apps
     "accounting",
+    "core",
+    "partners",
 ]
 
 MIDDLEWARE = [

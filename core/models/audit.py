@@ -5,7 +5,7 @@ class AuditModel(models.Model):
     """Model trừu tượng: mọi bảng nghiệp vụ kế thừa để có dấu vết dữ liệu."""
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Ngày tạo")
-    update_at = models.DateTimeField(auto_now_add=True, verbose_name="Ngày cập nhật")
+    updated_at = models.DateTimeField(auto_now_add=True, verbose_name="Ngày cập nhật")
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -14,7 +14,7 @@ class AuditModel(models.Model):
         related_name="+",
         verbose_name="Người tạo",
     )
-    update_by = models.ForeignKey(
+    updated_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,

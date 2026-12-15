@@ -65,3 +65,33 @@ partners/
 │   └── test_partner.py
 ├── migrations/
 └── urls.py                  # một file là đủ
+
+POST: tạo http://127.0.0.1:8000/api/v1/partner-groups/
+{
+  "code": "kh",
+  "name": "Khách hàng",
+  "description": "Khách hàng mua hàng"
+}
+
+POST: tạo http://127.0.0.1:8000/api/v1/partners/
+{
+  "code": "KH001",
+  "name": "Công ty TNHH ABC",
+  "group": 1,
+  "tax_code": "0123456789",
+  "national_id": "",
+  "address": "123 Nguyễn Huệ, Q1, TP.HCM",
+  "representative": "Nguyễn Văn A",
+  "phone": "0901234567"
+}
+
+
+Việc	Method	URL
+Danh sách (phân trang)	GET	/api/v1/partners/?page=1
+Tìm kiếm	GET	/api/v1/partners/?search=ABC
+Lọc theo nhóm	GET	/api/v1/partners/?group=1&is_active=true
+Sắp xếp	GET	/api/v1/partners/?ordering=-created_at
+Chi tiết	GET	/api/v1/partners/1/
+Sửa một phần	PATCH	/api/v1/partners/1/ (body: {"phone": "0988888888"})
+Sửa toàn bộ	PUT	/api/v1/partners/1/
+Xóa	DELETE	/api/v1/partners/1/ (trả 204)

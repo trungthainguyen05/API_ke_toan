@@ -1,10 +1,24 @@
 # API_ke_toan
 Develop accounting software
 
+SECRET_KEY=$*(ct^h&5y_xs#a*5n1)wt*9tjul2tsmw%gxa#(6!-cs!wkvgt
+
 # lệnh trên python
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+pip freeze > requirements.txt
+
+
+python manage.py check
+python manage.py runserver
+
+python manage.py createsuperuser
+
+python manage.py startapp core
+
+python manage.py makemigrations partners
+python manage.py migrate
 
 pip install django djangorestframework python-dotenv pymysql cryptography
 

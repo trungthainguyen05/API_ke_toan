@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
-from dotenv import load_dotenv 
+from dotenv import load_dotenv
+from datetime import timedelta
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -23,6 +25,8 @@ INSTALLED_APPS = [
 
     # third-party
     "rest_framework",
+    "rest_framework_simplejwt",
+    "rest_framework_simplejwt.token_blacklist",
 
     # Local apps
     "accounting",
@@ -103,3 +107,24 @@ STATIC_URL = "static/"
 # Email
 # Lưu ý: Django dùng EMAIL_BACKEND (không phải MAILERS) để chọn cách gửi mail.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# Django REST Framework
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    # Mặc định MỌI API đều yêu cầu đăng nhập (an toàn theo mặc định).
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.IsAuthenticated",
+    ),
+}
+
+# JWT
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),   # access ngắn hạn: lộ cũng ít rủi ro
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    "ROTATE_REFRESH_TOKENS": True,                    # mỗi lần refresh cấp refresh token mới
+    "BLACKLIST_AFTER_ROTATION": True,                 # refresh token cũ bị vô hiệu
+    "UPDATE_LAST_LOGIN": True,
+    "AUTH_HEADER_TYPES": ("Bearer",),
+}

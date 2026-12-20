@@ -112,3 +112,15 @@ Chi tiết	GET	/api/v1/partners/1/
 Sửa một phần	PATCH	/api/v1/partners/1/ (body: {"phone": "0988888888"})
 Sửa toàn bộ	PUT	/api/v1/partners/1/
 Xóa	DELETE	/api/v1/partners/1/ (trả 204)
+
+
+Test JWT
+1) Đăng nhập: POST http://127.0.0.1:8000/api/v1/auth/login/, header Content-Type: application/json
+{ "username": "trung2", "password": "123456" }
+
+
+2) Gọi API có token: GET http://127.0.0.1:8000/api/v1/auth/me/, header:
+Authorization: Bearer <dán access token vào đây>
+
+
+3) Làm mới access: POST /api/v1/auth/refresh/, body { "refresh": "<refresh token>" } → trả access mới (và refresh mới do bật xoay vòng; hãy lưu cái mới).

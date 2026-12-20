@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "accounting",
     "core",
     "partners",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -108,23 +109,21 @@ STATIC_URL = "static/"
 # Lưu ý: Django dùng EMAIL_BACKEND (không phải MAILERS) để chọn cách gửi mail.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-# Django REST Framework
 REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 20,
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    # Mặc định MỌI API đều yêu cầu đăng nhập (an toàn theo mặc định).
     "DEFAULT_PERMISSION_CLASSES": (
         "rest_framework.permissions.IsAuthenticated",
     ),
 }
 
-# JWT
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),   # access ngắn hạn: lộ cũng ít rủi ro
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
-    "ROTATE_REFRESH_TOKENS": True,                    # mỗi lần refresh cấp refresh token mới
-    "BLACKLIST_AFTER_ROTATION": True,                 # refresh token cũ bị vô hiệu
-    "UPDATE_LAST_LOGIN": True,
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
     "AUTH_HEADER_TYPES": ("Bearer",),
 }

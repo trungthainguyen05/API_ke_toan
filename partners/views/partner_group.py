@@ -3,9 +3,11 @@ from rest_framework import filters, viewsets
 from core.views import AuditViewSetMixin
 from partners.models import PartnerGroup
 from partners.serializers import PartnerGroupSerializer
+from core.permissions import RolePermission
 
 
 class PartnerGroupViewSet(AuditViewSetMixin, viewsets.ModelViewSet):
+    permission_classes = [RolePermission]
     serializer_class = PartnerGroupSerializer
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ["code", "name"]

@@ -33,9 +33,12 @@ git push origin main
 
 git clone https://github.com/<username>/API_ke_toan.git
 
-
 git status
 git diff
+
+git pull #kéo dữ liệu về
+git branch #danh sách các branch
+git merge main
 
 # quy trình làm
 git pull origin main      # đầu buổi: lấy code mới
